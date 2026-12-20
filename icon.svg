@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#0a0a0c"/>
+  <rect x="28" y="28" width="456" height="456" rx="76" fill="none" stroke="#f5c518" stroke-width="10"/>
+  <!-- conectores estilo circuito (brancos) -->
+  <g stroke="#ffffff" stroke-width="8" fill="none" stroke-linecap="round" stroke-opacity=".85">
+    <path d="M70 120 H150 V190"/>
+    <path d="M442 120 H362 V190"/>
+    <path d="M70 392 H150 V322"/>
+    <path d="M442 392 H362 V322"/>
+  </g>
+  <g fill="#ffffff">
+    <circle cx="70" cy="120" r="13"/><circle cx="442" cy="120" r="13"/>
+    <circle cx="70" cy="392" r="13"/><circle cx="442" cy="392" r="13"/>
+  </g>
+  <!-- elemento hexagonal detalhado -->
+  <polygon points="256,108 372,175 372,309 256,376 140,309 140,175" fill="none" stroke="#f5c518" stroke-width="10"/>
+  <polygon points="256,140 344,191 344,293 256,344 168,293 168,191" fill="none" stroke="#ffffff" stroke-width="4" stroke-opacity=".7"/>
+  <g stroke="#ffffff" stroke-width="5" stroke-opacity=".8">
+    <path d="M256 140 V108 M168 191 L140 175 M344 191 L372 175 M256 344 V376"/>
+  </g>
+  <g fill="#f5c518">
+    <circle cx="256" cy="108" r="9"/><circle cx="256" cy="376" r="9"/>
+  </g>
+  <text x="256" y="258" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="82" font-weight="900" fill="#ffffff">MRL</text>
+  <text x="256" y="306" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="700" letter-spacing="6" fill="#f5c518">MARQUES</text>
+  <rect x="186" y="412" width="140" height="10" rx="5" fill="#f5c518"/>
+</svg>

@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0c">
+<meta name="description" content="Cardápio online com pedidos pelo WhatsApp: lanches, pizzas, porções, bebidas e sobremesas. Sistemas sob medida para a sua empresa — MRL Marques.">
+<title>Brasa &amp; Sabor — Cardápio Online | MRL Marques</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<style>
+:root{
+  --bg:#0a0a0c; --bg2:#121216; --card:#16161c; --borda:#2c2c34; --dourado:#f5c518;
+  --texto:#f4f4f5; --muted:#a1a1aa; --verde:#22c55e; --vermelho:#ef4444;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+html,body{overflow-x:clip}
+body{background:var(--bg);color:var(--texto);font-family:var(--mono);font-size:1rem;min-height:100dvh}
+button,input,select,textarea{font-family:var(--mono);font-size:max(16px,1rem)}
+button{cursor:pointer}
+img{max-width:100%;display:block}
+.oculto{display:none!important}
+header.topo{position:sticky;top:0;z-index:40;background:rgba(10,10,12,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--borda)}
+.topo-in,.logo-hex,.topo h1,.topo .sub{transition:padding .25s ease,width .25s ease,height .25s ease,font-size .25s ease}
+header.topo.compacto .topo-in{padding-top:calc(6px + env(safe-area-inset-top));padding-bottom:6px}
+header.topo.compacto .logo-hex{width:32px;height:32px}
+header.topo.compacto h1{font-size:1rem}
+header.topo.compacto .sub{display:none}
+.topo-in{max-width:1180px;margin:0 auto;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;display:flex;align-items:center;gap:12px}
+.logo-hex{width:46px;height:46px;flex:none}
+.topo h1{font-size:1.1875rem;letter-spacing:.5px;line-height:1.15;overflow-wrap:break-word}
+.topo .sub{font-size:.6875rem;color:var(--dourado);letter-spacing:2px;text-transform:uppercase}
+.selo-demo{background:var(--dourado);color:#000;font-size:.6875rem;font-weight:700;padding:3px 8px;border-radius:999px;letter-spacing:1px;white-space:nowrap}
+.topo-acoes{margin-left:auto;display:flex;gap:8px;flex:none}
+.btn{background:var(--dourado);color:#000;border:1px solid var(--dourado);border-radius:10px;padding:10px 14px;font-weight:700;min-height:44px}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:var(--texto);border-color:var(--borda)}
+.btn.ghost:hover{border-color:var(--dourado);color:var(--dourado)}
+.btn.perigo{background:transparent;color:var(--vermelho);border-color:var(--vermelho)}
+.btn.pequeno{padding:9px 12px;font-size:.8125rem;border-radius:8px;min-height:44px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+main{max-width:1180px;margin:0 auto;padding:18px 16px calc(44px + env(safe-area-inset-bottom))}
+.hero{border:1px solid var(--borda);border-radius:18px;padding:26px 20px;position:relative;overflow:hidden;background:
+  radial-gradient(600px 220px at 85% -40px,rgba(245,197,24,.20),transparent 60%),
+  linear-gradient(160deg,#17130a,#0a0a0c 55%)}
+.hero .conectores{position:absolute;right:0;top:0;width:min(46vw,340px);opacity:.5;pointer-events:none}
+.hero h2{font-size:clamp(1.5rem,5vw,2.375rem);line-height:1.15;position:relative}
+.hero h2 span{color:var(--dourado)}
+.hero p{color:var(--muted);margin-top:10px;font-size:.9375rem;line-height:1.55;max-width:620px;position:relative}
+.hero .info{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;font-size:.75rem;position:relative}
+.hero .info span{border:1px solid var(--borda);border-radius:999px;padding:6px 11px;color:var(--muted);background:rgba(10,10,12,.6)}
+.hero .info .aberto{color:var(--verde);border-color:var(--verde)}
+.hero .info .fechado{color:var(--vermelho);border-color:var(--vermelho)}
+.aviso-fechado{border:1px solid var(--vermelho);color:#fca5a5;background:rgba(239,68,68,.08);border-radius:14px;padding:14px 16px;margin-top:14px;font-size:.9375rem;line-height:1.55}
+.promo{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;border:1px dashed var(--dourado);border-radius:16px;padding:16px 18px;margin-top:14px;background:rgba(245,197,24,.06)}
+.promo .rot{font-size:.6875rem;letter-spacing:2px;color:var(--dourado);text-transform:uppercase}
+.promo h3{font-size:1.125rem;margin-top:3px}
+.promo p{color:var(--muted);font-size:.8125rem;margin-top:3px}
+.cupom-codigo{font-size:1.125rem;font-weight:700;color:var(--dourado);border:1px solid var(--dourado);border-radius:10px;padding:10px 14px;letter-spacing:1px}
+.busca{margin:18px 0 12px;display:flex;gap:8px}
+.busca input{flex:1;background:var(--bg2);border:1px solid var(--borda);border-radius:12px;color:var(--texto);padding:13px 14px;min-width:0;min-height:48px}
+.busca input:focus{outline:2px solid var(--dourado);border-color:transparent}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;background:var(--bg2);color:var(--muted);border:1px solid var(--borda);border-radius:999px;padding:9px 15px;font-size:.875rem;min-height:44px}
+.chip.ativo{background:var(--dourado);color:#000;border-color:var(--dourado);font-weight:700}
+.secao-titulo{display:flex;align-items:baseline;gap:12px;margin:22px 0 12px}
+.secao-titulo .num{color:var(--dourado);font-size:.8125rem}
+.secao-titulo h2{font-size:1.25rem;letter-spacing:1px;text-transform:uppercase}
+.secao-titulo .regra{flex:1;border-top:1px solid var(--borda)}
+.secao-titulo .qtd-itens{color:var(--muted);font-size:.6875rem;letter-spacing:1.5px}
+.grade{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:640px){.grade{grid-template-columns:repeat(3,1fr);gap:14px}}
+@media(min-width:980px){.grade{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:1180px){.grade{grid-template-columns:repeat(5,1fr)}}
+.card{background:var(--card);border:1px solid var(--borda);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.card:hover{border-color:rgba(245,197,24,.55)}
+.card .ph{aspect-ratio:1/1;background:#000;position:relative}
+.card .ph img{width:100%;height:100%;object-fit:cover}
+.tag{position:absolute;top:10px;left:10px;background:var(--dourado);color:#000;font-size:.6875rem;font-weight:700;padding:3px 8px;border-radius:999px}
+.tag.destaque{left:auto;right:10px;background:#000;color:var(--dourado);border:1px solid var(--dourado)}
+.card .corpo{padding:12px;display:flex;flex-direction:column;gap:5px;flex:1}
+.card .cat{font-size:.6875rem;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase}
+.card h3{font-size:.9375rem;line-height:1.3}
+.card .desc{font-size:.75rem;color:var(--muted);line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.preco{margin-top:auto;padding-top:6px}
+.preco .de{font-size:.75rem;color:var(--muted);text-decoration:line-through;margin-right:6px}
+.preco .por{font-size:1.1875rem;font-weight:700;color:var(--dourado)}
+.card .btn{margin-top:9px;width:100%}
+.vazio{border:1px dashed var(--borda);border-radius:16px;padding:34px 18px;text-align:center;color:var(--muted);margin-top:14px}
+footer{border-top:1px solid var(--borda);padding:28px 16px calc(36px + env(safe-area-inset-bottom));text-align:center;color:var(--muted);font-size:.8125rem;line-height:1.7}
+footer .marca{color:var(--dourado);font-weight:700;letter-spacing:2px}
+footer a{color:var(--dourado)}
+dialog{background:var(--bg2);color:var(--texto);border:1px solid var(--borda);border-radius:18px;padding:0;width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);margin:auto}
+dialog::backdrop{background:rgba(0,0,0,.72)}
+.dlg-in{padding:20px;overflow-y:auto;max-height:calc(100dvh - 24px);-webkit-overflow-scrolling:touch}
+.dlg-in h2{font-size:1.25rem;margin-bottom:6px}
+.dlg-fechar{float:right;background:transparent;border:1px solid var(--borda);color:var(--texto);border-radius:8px;padding:9px 13px;min-height:44px;margin-left:10px}
+.detail-img{aspect-ratio:4/3;border-radius:14px;overflow:hidden;background:#000;margin-bottom:14px}
+.detail-img img{width:100%;height:100%;object-fit:cover}
+label.campo{display:block;margin:12px 0 5px;font-size:.75rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted)}
+input.txt,select.txt,textarea.txt{width:100%;background:var(--bg);border:1px solid var(--borda);border-radius:10px;color:var(--texto);padding:12px;min-height:48px}
+textarea.txt{resize:vertical;min-height:70px}
+input.txt:focus,select.txt:focus,textarea.txt:focus{outline:2px solid var(--dourado);border-color:transparent}
+.linha{display:flex;gap:10px}.linha>*{flex:1;min-width:0}
+.qtd{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--borda);border-radius:10px;overflow:hidden}
+.qtd button{background:var(--bg);color:var(--dourado);border:0;width:44px;height:44px;font-size:1.25rem}
+.qtd span{min-width:36px;text-align:center;font-weight:700}
+.adicional{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--bg);border:1px solid var(--borda);border-radius:12px;color:var(--texto);padding:12px;margin-top:8px;min-height:52px}
+.adicional .ad-info{flex:1;min-width:0}
+.adicional .ad-nome{font-weight:700;font-size:.9375rem}
+.adicional .ad-preco{color:var(--muted);font-size:.8125rem}
+.adicional .ad-check{width:28px;height:28px;flex:none;border:1px solid var(--borda);border-radius:8px;display:flex;align-items:center;justify-content:center;color:#000;font-weight:700}
+.adicional.ativo{border-color:var(--dourado)}
+.adicional.ativo .ad-check{background:var(--dourado);border-color:var(--dourado)}
+.item-sacola{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--borda);align-items:flex-start;flex-wrap:wrap}
+.item-sacola img{width:56px;height:56px;object-fit:cover;border-radius:10px;flex:none}
+.item-sacola .nome{font-size:.875rem;font-weight:700}
+.item-sacola .det{font-size:.75rem;color:var(--muted);line-height:1.55;overflow-wrap:anywhere}
+.totais{margin:14px 0;font-size:.9375rem;line-height:1.9}
+.totais .total{font-size:1.1875rem;font-weight:700;color:var(--dourado)}
+.totais .desconto{color:var(--verde)}
+.aviso{border:1px solid var(--dourado);color:var(--dourado);border-radius:10px;padding:10px 12px;font-size:.8125rem;margin:12px 0;line-height:1.5}
+pre.previa{background:#000;border:1px solid var(--borda);border-radius:12px;padding:14px;white-space:pre-wrap;font-family:var(--mono);font-size:.8125rem;line-height:1.6;max-height:46dvh;overflow:auto}
+.painel-topo{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.painel-topo h2{font-size:1.375rem}
+.abas{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 12px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.abas::-webkit-scrollbar{display:none}
+.cards-resumo{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:18px}
+@media(min-width:760px){.cards-resumo{grid-template-columns:repeat(4,1fr)}}
+.resumo{background:var(--card);border:1px solid var(--borda);border-radius:14px;padding:16px}
+.resumo .num{font-size:1.625rem;font-weight:700;color:var(--dourado)}
+.resumo .rot{font-size:.75rem;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-top:4px}
+.bloco{background:var(--card);border:1px solid var(--borda);border-radius:16px;padding:18px;margin-bottom:16px}
+.bloco h3{font-size:1rem;margin-bottom:8px}
+.lista-item{display:flex;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--borda);flex-wrap:wrap}
+.lista-item:last-child{border-bottom:0}
+.lista-item img{width:52px;height:52px;object-fit:cover;border-radius:9px;flex:none}
+.lista-item .cresce{flex:1;min-width:0}
+.lista-item .nome{font-weight:700;font-size:.875rem;overflow-wrap:anywhere}
+.lista-item .det{font-size:.75rem;color:var(--muted);line-height:1.5;overflow-wrap:anywhere}
+.status{font-size:.6875rem;font-weight:700;padding:3px 9px;border-radius:999px;border:1px solid var(--dourado);color:var(--dourado);white-space:nowrap}
+.status.concluido{border-color:var(--verde);color:var(--verde)}
+.status.cancelado{border-color:var(--vermelho);color:var(--vermelho)}
+.check{display:flex;align-items:center;gap:9px;margin:6px 0;font-size:.875rem;min-height:44px}
+.check input{width:24px;height:24px;flex:none;accent-color:var(--dourado)}
+.foto-previa{width:120px;height:120px;max-width:100%;object-fit:cover;border-radius:12px;border:1px solid var(--borda);margin:8px 0}
+.ajuda{font-size:.75rem;color:var(--muted);line-height:1.55;margin-top:6px}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);background:#000;color:var(--dourado);border:1px solid var(--dourado);border-radius:12px;padding:13px 18px;font-size:.875rem;opacity:0;pointer-events:none;transition:.25s;z-index:90;max-width:92vw;text-align:center}
+#toast.mostra{opacity:1;transform:translateX(-50%)}
+@media(max-width:640px){
+  .topo-in{flex-wrap:wrap;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;row-gap:10px}
+  .logo-hex{width:40px;height:40px}
+  .topo h1{font-size:1.0625rem}
+  .selo-demo{display:none}
+  .topo-acoes{order:3;width:100%;margin-left:0}
+  .topo-acoes .btn{flex:1;padding:10px 8px;font-size:.875rem;white-space:nowrap}
+  main{padding:14px 14px calc(40px + env(safe-area-inset-bottom))}
+  .hero{padding:20px 16px;border-radius:16px}
+  .hero p{font-size:.875rem}
+  .grade{gap:10px}
+  .card .corpo{padding:10px}
+  .card h3{font-size:.875rem}
+  .preco .por{font-size:1.0625rem}
+  .card .btn{padding:10px 6px;font-size:.875rem}
+  .linha{flex-direction:column;gap:0}
+  .linha>*{width:100%}
+  .linha.manter{gap:10px}
+  .bloco{padding:16px 14px}
+  .lista-item{gap:10px}
+  .lista-item img{width:46px;height:46px}
+  .lista-item .cresce{flex:1 1 calc(100% - 58px)}
+  .lista-item>button{flex:1}
+  .lista-item .pedido-acoes{width:100%;text-align:left!important;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .lista-item .pedido-acoes select{flex:1;min-width:170px;margin-top:0!important}
+  .item-sacola{gap:10px}
+  .item-sacola img{width:48px;height:48px}
+  .item-sacola .sacola-info{flex:1 1 calc(100% - 60px)}
+  .item-sacola .sacola-acoes{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .dlg-in{padding:16px}
+  .resumo{padding:13px}
+  .resumo .num{font-size:1.375rem}
+  .painel-topo h2{font-size:1.25rem}
+  .promo{flex-direction:column;align-items:flex-start}
+}
+@media(max-width:360px){
+  .topo h1{font-size:.9375rem}
+  .hero h2{font-size:1.375rem}
+  .card .desc{display:none}
+  .tag.destaque{display:none}
+}
+#barra-sacola{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;display:none;align-items:center;gap:12px;background:var(--dourado);color:#000;border:0;border-radius:16px;padding:14px 18px;min-height:56px;box-shadow:0 10px 30px rgba(0,0,0,.55);text-align:left}
+#barra-sacola .barra-info{flex:1;min-width:0}
+#barra-sacola .barra-qtd{display:block;font-size:.75rem;font-weight:700;letter-spacing:1px;text-transform:uppercase}
+#barra-sacola .barra-total{display:block;font-size:1.1875rem;font-weight:700;line-height:1.2}
+#barra-sacola .barra-acao{font-weight:700;white-space:nowrap}
+body.com-barra-sacola #toast{bottom:calc(92px + env(safe-area-inset-bottom))}
+@media(max-width:900px){#barra-sacola.visivel{display:flex}body.com-barra-sacola{padding-bottom:calc(78px + env(safe-area-inset-bottom))}}
+.skel-card{background:var(--card);border:1px solid var(--borda);border-radius:16px;overflow:hidden}
+.skel-bloco{background:#23232b;animation:skel-pulso 1.3s ease-in-out infinite}
+.skel-foto{aspect-ratio:1/1}
+.skel-linha{height:14px;border-radius:6px;margin:12px}
+.skel-linha.curta{width:55%}
+.skel-linha.preco{width:40%;height:20px}
+@keyframes skel-pulso{0%,100%{opacity:.45}50%{opacity:1}}
+.alca{display:none}
+@keyframes gaveta-sobe{from{transform:translateY(60px);opacity:.4}to{transform:translateY(0);opacity:1}}
+@media(max-width:640px){
+  #dlg-detalhe{margin:auto auto 0;width:100vw;max-width:100vw;max-height:92dvh;border-radius:22px 22px 0 0;border-bottom:0}
+  #dlg-detalhe[open]{animation:gaveta-sobe .28s ease}
+  #dlg-detalhe .dlg-in{max-height:92dvh;padding-top:10px;padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+  #dlg-detalhe .alca{display:block;width:52px;height:5px;border-radius:999px;background:#4b4b55;margin:2px auto 14px;touch-action:none;cursor:grab}
+}
+@media(min-width:900px){
+  #lista-pedidos,#lista-itens,#lista-adicionais,#lista-categorias{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  #lista-pedidos .lista-item,#lista-itens .lista-item,#lista-adicionais .lista-item,#lista-categorias .lista-item{border:1px solid var(--borda);border-radius:14px;padding:14px;align-content:flex-start}
+  #aba-itens,#aba-adicionais{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+  #aba-itens .bloco,#aba-adicionais .bloco{margin-bottom:0}
+  #lista-itens,#lista-adicionais{grid-template-columns:1fr}
+}
+@media(min-width:1400px){
+  .topo-in,main{max-width:1320px}
+  .grade{grid-template-columns:repeat(6,1fr)}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .skel-bloco{animation:none}
+  #dlg-detalhe[open]{animation:none}
+  .topo-in,.logo-hex,.topo h1,.topo .sub{transition:none}
+}
+</style>
+</head>
+<body>
+<header class="topo">
+  <div class="topo-in">
+    <svg class="logo-hex" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,4 90,27 90,73 50,96 10,73 10,27" fill="none" stroke="#f5c518" stroke-width="5"/><polygon points="50,16 79,33 79,67 50,84 21,67 21,33" fill="none" stroke="#fff" stroke-width="2"/><path d="M50 16 V4 M21 33 L10 27 M79 33 L90 27 M50 84 V96" stroke="#fff" stroke-width="1.6"/><circle cx="50" cy="4" r="3.4" fill="#f5c518"/><circle cx="10" cy="27" r="3.4" fill="#fff"/><circle cx="90" cy="27" r="3.4" fill="#fff"/><circle cx="50" cy="96" r="3.4" fill="#f5c518"/><text x="50" y="58" text-anchor="middle" font-family="Arial" font-size="24" font-weight="900" fill="#f5c518">MRL</text></svg>
+    <div>
+      <h1 id="nome-loja">Brasa &amp; Sabor</h1>
+      <div class="sub">Cardápio online · MRL Marques</div>
+    </div>
+    <span class="selo-demo oculto" id="selo-demo">DEMONSTRAÇÃO</span>
+    <div class="topo-acoes">
+      <button class="btn ghost" id="btn-painel" type="button">Painel da loja</button>
+      <button class="btn" id="btn-sacola" type="button">Sacola (<span id="sacola-count">0</span>)</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- VITRINE -->
+  <section id="view-vitrine">
+    <div class="hero">
+      <svg class="conectores" viewBox="0 0 340 220" aria-hidden="true"><g stroke="#ffffff" stroke-opacity=".55" stroke-width="2" fill="none"><path d="M340 30 H250 V90 H190"/><path d="M340 80 H290 V140 H230"/><path d="M340 150 H270 V190"/><path d="M250 90 V40"/></g><g fill="#f5c518"><circle cx="190" cy="90" r="5"/><circle cx="230" cy="140" r="5"/><circle cx="270" cy="190" r="5"/></g><g fill="#ffffff"><circle cx="250" cy="40" r="4"/></g><polygon points="150,52 186,73 186,115 150,136 114,115 114,73" fill="none" stroke="#f5c518" stroke-width="3"/><polygon points="150,66 174,80 174,108 150,122 126,108 126,80" fill="none" stroke="#ffffff" stroke-opacity=".6" stroke-width="1.6"/></svg>
+      <h2>Peça seu lanche, pizza ou porção <span>pelo WhatsApp</span></h2>
+      <p id="hero-texto">Cardápio online da loja: itens com foto e preço, adicionais, sacola simples e pedido chegando pronto no WhatsApp — sem aplicativo para baixar.</p>
+      <div class="info">
+        <span id="info-status"></span>
+        <span id="info-horario"></span>
+        <span id="info-taxa"></span>
+      </div>
+    </div>
+    <div class="aviso-fechado oculto" id="aviso-fechado" role="alert">A loja está <strong>fechada</strong> no momento e não está aceitando pedidos. Você pode olhar o cardápio e voltar no horário de funcionamento.</div>
+    <div class="promo oculto" id="promo-cupom">
+      <div>
+        <div class="rot">Promoção</div>
+        <h3 id="promo-titulo">10% OFF no primeiro pedido</h3>
+        <p>Use o cupom na sacola e veja o desconto aplicado na hora.</p>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <span class="cupom-codigo" id="promo-codigo">BEMVINDO10</span>
+        <button class="btn ghost pequeno" id="btn-copiar-cupom" type="button">Copiar</button>
+      </div>
+    </div>
+    <div class="busca">
+      <input id="busca" type="search" placeholder="Buscar no cardápio… ex.: bacon, pizza, açaí" autocomplete="off" aria-label="Buscar item no cardápio">
+    </div>
+    <div class="chips" id="chips"></div>
+    <div class="grade oculto" id="grade-skeleton" aria-hidden="true"></div>
+    <div id="secoes"></div>
+    <div class="vazio oculto" id="vitrine-vazia">Nenhum item encontrado. Tente outra busca ou categoria.</div>
+  </section>
+
+  <!-- LOGIN DO PAINEL -->
+  <section id="view-login" class="oculto">
+    <div class="bloco" style="max-width:420px;margin:30px auto">
+      <h3>Painel da loja</h3>
+      <p class="ajuda">Digite a senha do painel para gerenciar itens, adicionais, categorias, pedidos e configurações.</p>
+      <label class="campo" for="login-senha">Senha</label>
+      <input class="txt" id="login-senha" type="password" autocomplete="current-password" placeholder="Senha do painel">
+      <div style="display:flex;gap:8px;margin-top:16px">
+        <button class="btn" id="btn-entrar" type="button" style="flex:1">Entrar</button>
+        <button class="btn ghost" id="btn-voltar-login" type="button">Voltar</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAINEL -->
+  <section id="view-painel" class="oculto">
+    <div class="painel-topo">
+      <h2>Painel da loja</h2>
+      <span class="selo-demo oculto" id="selo-demo-painel">DEMONSTRAÇÃO</span>
+      <div style="margin-left:auto;display:flex;gap:8px">
+        <button class="btn ghost pequeno" id="btn-ver-vitrine" type="button">Ver cardápio</button>
+        <button class="btn ghost pequeno" id="btn-sair" type="button">Sair</button>
+      </div>
+    </div>
+    <div class="abas" id="abas">
+      <button class="chip ativo" data-aba="resumo" type="button">Resumo</button>
+      <button class="chip" data-aba="pedidos" type="button">Pedidos</button>
+      <button class="chip" data-aba="itens" type="button">Itens</button>
+      <button class="chip" data-aba="adicionais" type="button">Adicionais</button>
+      <button class="chip" data-aba="categorias" type="button">Categorias</button>
+      <button class="chip" data-aba="config" type="button">Configurações</button>
+    </div>
+
+    <div id="aba-resumo">
+      <div class="cards-resumo" id="cards-resumo"></div>
+      <div class="bloco"><h3>Itens mais pedidos</h3><div id="mais-pedidos"></div></div>
+    </div>
+
+    <div id="aba-pedidos" class="oculto">
+      <div class="bloco">
+        <h3>Pedidos recebidos</h3>
+        <label class="campo" for="filtro-status">Filtrar por status</label>
+        <select class="txt" id="filtro-status">
+          <option value="">Todos</option><option>Novo</option><option>Confirmado</option>
+          <option>Em preparo</option><option>Saiu para entrega</option><option>Concluído</option><option>Cancelado</option>
+        </select>
+        <div id="lista-pedidos" style="margin-top:10px"></div>
+      </div>
+    </div>
+
+    <div id="aba-itens" class="oculto">
+      <div class="bloco">
+        <h3 id="item-form-titulo">Novo item</h3>
+        <form id="item-form">
+          <input type="hidden" id="if-id">
+          <label class="campo" for="if-nome">Nome do item</label>
+          <input class="txt" id="if-nome" required maxlength="90" placeholder="Ex.: Smash Duplo">
+          <div class="linha">
+            <div>
+              <label class="campo" for="if-categoria">Categoria</label>
+              <select class="txt" id="if-categoria"></select>
+            </div>
+            <div class="oculto" id="if-nova-cat-wrap">
+              <label class="campo" for="if-nova-cat">Nome da categoria nova</label>
+              <input class="txt" id="if-nova-cat" maxlength="40" placeholder="Ex.: Esfihas">
+            </div>
+          </div>
+          <div class="linha">
+            <div><label class="campo" for="if-preco">Preço (R$)</label>
+              <input class="txt" id="if-preco" type="number" min="0" step="0.01" required placeholder="32,90"></div>
+            <div><label class="campo" for="if-promo">Preço promocional (R$, opcional)</label>
+              <input class="txt" id="if-promo" type="number" min="0" step="0.01" placeholder="27,90"></div>
+          </div>
+          <label class="campo" for="if-desc">Descrição</label>
+          <textarea class="txt" id="if-desc" maxlength="300" placeholder="Ingredientes e detalhes do item"></textarea>
+          <label class="campo">Foto do item</label>
+          <img class="foto-previa" id="if-foto-previa" alt="Prévia da foto do item" referrerpolicy="no-referrer">
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn ghost pequeno" id="if-foto-btn" type="button">Enviar foto do aparelho</button>
+            <button class="btn ghost pequeno oculto" id="if-foto-remover" type="button">Remover foto</button>
+          </div>
+          <input type="file" id="if-foto-file" accept="image/*" class="oculto">
+          <p class="ajuda">Foto quadrada, ideal 800×800 px. Pode enviar qualquer tamanho: a foto é recortada em quadrado e comprimida automaticamente.</p>
+          <label class="campo" for="if-foto-url">Ou URL da foto (opcional)</label>
+          <input class="txt" id="if-foto-url" type="url" placeholder="https://...">
+          <label class="check"><input type="checkbox" id="if-destaque"> Item em destaque</label>
+          <label class="check"><input type="checkbox" id="if-ativo" checked> Item ativo no cardápio (desmarque para pausar)</label>
+          <div style="display:flex;gap:8px;margin-top:14px">
+            <button class="btn" type="submit" id="if-salvar" style="flex:1">Adicionar item</button>
+            <button class="btn ghost oculto" type="button" id="if-cancelar">Cancelar edição</button>
+          </div>
+        </form>
+      </div>
+      <div class="bloco"><h3>Itens cadastrados</h3><div id="lista-itens"></div></div>
+    </div>
+
+    <div id="aba-adicionais" class="oculto">
+      <div class="bloco">
+        <h3 id="adic-form-titulo">Novo adicional</h3>
+        <form id="adic-form">
+          <input type="hidden" id="af-id">
+          <label class="campo" for="af-nome">Nome do adicional</label>
+          <input class="txt" id="af-nome" required maxlength="60" placeholder="Ex.: Bacon extra">
+          <div class="linha">
+            <div><label class="campo" for="af-preco">Preço (R$)</label>
+              <input class="txt" id="af-preco" type="number" min="0" step="0.01" required placeholder="6,00"></div>
+            <div><label class="campo" for="af-categoria">Vale para</label>
+              <select class="txt" id="af-categoria"></select></div>
+          </div>
+          <p class="ajuda">O adicional aparece no detalhe dos itens da categoria escolhida — ou em todos os itens, se escolher "Todas as categorias".</p>
+          <label class="check"><input type="checkbox" id="af-ativo" checked> Adicional ativo (desmarque para pausar)</label>
+          <div style="display:flex;gap:8px;margin-top:14px">
+            <button class="btn" type="submit" id="af-salvar" style="flex:1">Adicionar adicional</button>
+            <button class="btn ghost oculto" type="button" id="af-cancelar">Cancelar edição</button>
+          </div>
+        </form>
+      </div>
+      <div class="bloco"><h3>Adicionais cadastrados</h3><div id="lista-adicionais"></div></div>
+    </div>
+
+    <div id="aba-categorias" class="oculto">
+      <div class="bloco">
+        <h3>Categorias do cardápio</h3>
+        <div class="linha manter">
+          <input class="txt" id="nova-categoria" maxlength="40" placeholder="Nome da categoria nova">
+          <button class="btn" id="btn-nova-categoria" type="button" style="flex:none">Criar categoria</button>
+        </div>
+        <p class="ajuda">Ao excluir uma categoria, os itens dela vão para "Outros" e os adicionais dela passam a valer para todas as categorias — nenhum item é apagado.</p>
+        <div id="lista-categorias" style="margin-top:10px"></div>
+      </div>
+    </div>
+
+    <div id="aba-config" class="oculto">
+      <div class="bloco">
+        <h3>Configurações da loja</h3>
+        <form id="config-form">
+          <label class="campo" for="cf-nome">Nome da loja</label>
+          <input class="txt" id="cf-nome" maxlength="60" required>
+          <label class="campo" for="cf-whatsapp">WhatsApp da loja (com DDD)</label>
+          <input class="txt" id="cf-whatsapp" inputmode="tel" maxlength="18" placeholder="(12) 99142-1077">
+          <div class="linha">
+            <div><label class="campo" for="cf-taxa">Taxa de entrega (R$)</label>
+              <input class="txt" id="cf-taxa" type="number" min="0" step="0.01"></div>
+            <div><label class="campo" for="cf-aberto">Loja aberta?</label>
+              <select class="txt" id="cf-aberto"><option value="Sim">Aberta — aceitando pedidos</option><option value="Não">Fechada — bloquear pedidos</option></select></div>
+          </div>
+          <div class="linha">
+            <div><label class="campo" for="cf-cupom">Cupom de desconto (opcional)</label>
+              <input class="txt" id="cf-cupom" maxlength="24" placeholder="BEMVINDO10"></div>
+            <div><label class="campo" for="cf-cupom-pct">Desconto do cupom (%)</label>
+              <input class="txt" id="cf-cupom-pct" type="number" min="0" max="90" step="1" placeholder="10"></div>
+          </div>
+          <label class="campo" for="cf-horario">Horário de funcionamento</label>
+          <input class="txt" id="cf-horario" maxlength="60" placeholder="Ter a Dom, 18h às 23h">
+          <label class="campo" for="cf-endereco">Endereço para retirada</label>
+          <input class="txt" id="cf-endereco" maxlength="120">
+          <button class="btn" type="submit" style="margin-top:16px;width:100%">Salvar configurações</button>
+        </form>
+      </div>
+      <div class="bloco oculto" id="bloco-restaurar">
+        <h3>Demonstração</h3>
+        <p class="ajuda">Volta itens, adicionais, categorias, pedidos e configurações de exemplo da Brasa &amp; Sabor. Tudo fica salvo só neste navegador.</p>
+        <button class="btn ghost" id="btn-restaurar" type="button" style="margin-top:10px">Restaurar demonstração</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="marca">MRL MARQUES</div>
+  <div>Sistemas sob medida para a sua empresa</div>
+  <div>Quer um cardápio assim para a sua loja? <a id="cta-mrl" href="#" target="_blank" rel="noopener">Chama no WhatsApp (12) 99142-1077</a></div>
+</footer>
+
+<!-- DETALHE DO ITEM -->
+<dialog id="dlg-detalhe"><div class="dlg-in">
+  <div class="alca" id="det-alca" aria-hidden="true"></div>
+  <button class="dlg-fechar" data-fechar="dlg-detalhe" type="button">Fechar</button>
+  <div class="detail-img"><img id="det-foto" alt="" referrerpolicy="no-referrer"></div>
+  <div id="det-cat" style="font-size:.6875rem;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase"></div>
+  <h2 id="det-nome"></h2>
+  <p id="det-desc" style="color:var(--muted);line-height:1.55;font-size:.875rem"></p>
+  <div class="preco" id="det-preco"></div>
+  <div id="det-adicionais-wrap">
+    <label class="campo">Adicionais</label>
+    <div id="det-adicionais"></div>
+  </div>
+  <label class="campo" for="det-obs">Observação (opcional)</label>
+  <textarea class="txt" id="det-obs" maxlength="160" placeholder="Ex.: sem cebola, ponto da carne, tirar o picles..."></textarea>
+  <label class="campo">Quantidade</label>
+  <div class="qtd"><button id="det-menos" type="button" aria-label="Diminuir quantidade">−</button><span id="det-qtd">1</span><button id="det-mais" type="button" aria-label="Aumentar quantidade">+</button></div>
+  <div class="aviso oculto" id="det-fechado">A loja está fechada no momento e não está aceitando pedidos.</div>
+  <button class="btn" id="det-adicionar" type="button" style="width:100%;margin-top:18px">Adicionar à sacola</button>
+</div></dialog>
+
+<!-- SACOLA / CHECKOUT -->
+<dialog id="dlg-sacola"><div class="dlg-in">
+  <button class="dlg-fechar" data-fechar="dlg-sacola" type="button">Fechar</button>
+  <h2>Sua sacola</h2>
+  <div id="sacola-itens"></div>
+  <div class="vazio oculto" id="sacola-vazia">Sua sacola está vazia.</div>
+  <div id="checkout" class="oculto">
+    <label class="campo" for="ck-cupom">Cupom de desconto (opcional)</label>
+    <div class="linha manter" style="align-items:stretch">
+      <input class="txt" id="ck-cupom" maxlength="24" placeholder="Ex.: BEMVINDO10" autocomplete="off" style="text-transform:uppercase">
+      <button class="btn ghost" id="ck-cupom-aplicar" type="button" style="flex:none">Aplicar</button>
+    </div>
+    <p class="ajuda" id="ck-cupom-msg" role="status"></p>
+    <label class="campo" for="ck-nome">Seu nome</label>
+    <input class="txt" id="ck-nome" maxlength="60" placeholder="Nome de quem vai receber">
+    <label class="campo" for="ck-telefone">Seu WhatsApp (com DDD)</label>
+    <input class="txt" id="ck-telefone" inputmode="tel" maxlength="18" placeholder="(12) 99999-9999">
+    <label class="campo" for="ck-entrega">Entrega ou retirada?</label>
+    <select class="txt" id="ck-entrega"><option value="Entrega">Entrega</option><option value="Retirada">Retirada na loja</option></select>
+    <div id="ck-endereco-wrap">
+      <label class="campo" for="ck-endereco">Endereço de entrega</label>
+      <input class="txt" id="ck-endereco" maxlength="160" placeholder="Rua, número, bairro, complemento">
+    </div>
+    <p class="ajuda oculto" id="ck-retirada-info"></p>
+    <label class="campo" for="ck-pagamento">Forma de pagamento</label>
+    <select class="txt" id="ck-pagamento"><option>Pix</option><option>Cartão</option><option>Dinheiro</option></select>
+    <div id="ck-troco-wrap" class="oculto">
+      <label class="campo" for="ck-troco">Troco para quanto? (opcional)</label>
+      <input class="txt" id="ck-troco" type="number" min="0" step="0.01" placeholder="Ex.: 100">
+    </div>
+    <div class="totais" id="ck-totais"></div>
+    <div class="aviso oculto" id="ck-fechado">A loja está fechada no momento e não está aceitando pedidos.</div>
+    <button class="btn" id="ck-enviar" type="button" style="width:100%">Enviar pedido pelo WhatsApp</button>
+    <button class="btn ghost" id="ck-continuar" type="button" style="width:100%;margin-top:8px">Continuar pedindo</button>
+  </div>
+</div></dialog>
+
+<!-- PRÉVIA DA MENSAGEM -->
+<dialog id="dlg-previa"><div class="dlg-in">
+  <button class="dlg-fechar" data-fechar="dlg-previa" type="button">Fechar</button>
+  <h2>Prévia do pedido</h2>
+  <p class="ajuda" style="margin-bottom:12px">É esta mensagem que chega no WhatsApp da loja. Confira e toque em enviar.</p>
+  <pre class="previa" id="previa-texto"></pre>
+  <div class="aviso oculto" id="previa-aviso"></div>
+  <button class="btn" id="previa-enviar" type="button" style="width:100%;margin-top:16px">Abrir WhatsApp e enviar</button>
+  <button class="btn ghost" id="previa-voltar" type="button" style="width:100%;margin-top:8px">Voltar e corrigir</button>
+</div></dialog>
+
+<!-- RENOMEAR CATEGORIA -->
+<dialog id="dlg-renomear"><div class="dlg-in">
+  <h2>Renomear categoria</h2>
+  <p class="ajuda">Os itens e adicionais dessa categoria acompanham o nome novo.</p>
+  <label class="campo" for="renomear-nome">Novo nome</label>
+  <input class="txt" id="renomear-nome" maxlength="40">
+  <div style="display:flex;gap:8px;margin-top:18px">
+    <button class="btn ghost" id="renomear-cancelar" type="button" style="flex:1">Cancelar</button>
+    <button class="btn" id="renomear-ok" type="button" style="flex:1">Salvar nome</button>
+  </div>
+</div></dialog>
+
+<!-- CONFIRMAÇÃO (substitui o confirm() nativo, que não aparece em PWA instalado no iOS) -->
+<dialog id="dlg-confirmar"><div class="dlg-in">
+  <h2 id="confirmar-titulo">Confirmar</h2>
+  <p id="confirmar-texto" style="color:var(--muted);line-height:1.6;font-size:.9375rem;margin:8px 0 4px"></p>
+  <div style="display:flex;gap:8px;margin-top:18px">
+    <button class="btn ghost" id="confirmar-cancelar" type="button" style="flex:1">Cancelar</button>
+    <button class="btn perigo" id="confirmar-ok" type="button" style="flex:1">Excluir</button>
+  </div>
+</div></dialog>
+
+<button id="barra-sacola" type="button" aria-label="Abrir sacola"><span class="barra-info"><span class="barra-qtd" id="barra-qtd"></span><span class="barra-total" id="barra-total"></span></span><span class="barra-acao">Ver sacola →</span></button>
+<div id="toast" role="status"></div>
+<script src="js/app.js?v=1"></script>
+</body>
+</html>
