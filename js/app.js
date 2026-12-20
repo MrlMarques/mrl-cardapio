@@ -14,7 +14,7 @@
 
    TODO para ligar o modo real: cole abaixo a URL /exec da implantação do
    Apps Script (apps-script/Codigo.gs) na planilha da loja. */
-const URL_PLANILHA = '';
+const URL_PLANILHA = 'https://script.google.com/macros/s/AKfycbx8kCXfarsWKW-nuDihnQ49aiLXa2Z4wZvXmHtpCkmjU6t9cFdgGkFlxpFNoW7yj6mJ/exec';
 const WHATSAPP_MRL = '5512991421077';
 const CHAVE_DEMO = 'mrl-cardapio-demo-v1';
 const CHAVE_SACOLA = 'mrl-cardapio-sacola-v1';
