@@ -89,7 +89,7 @@ siga a instalação abaixo.
 
 ## Arquitetura
 
-Mesma arquitetura dos outros sistemas MRL Marques, sem mensalidade:
+Mesma arquitetura dos outros sistemas MRL Marques:
 
 ```
 Cliente (PWA no GitHub Pages)
